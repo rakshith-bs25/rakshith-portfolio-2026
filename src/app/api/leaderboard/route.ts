@@ -30,6 +30,9 @@ const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TO
 
 type Entry = { n: string; s: number };
 
+// Keeps letters (any language), digits, spaces and . _ -
+const NAME_FILTER = new RegExp("[^\\p{L}\\p{N} ._-]", "gu");
+
 async function redis(commands: (string | number)[][]) {
   const res = await fetch(`${URL_}/pipeline`, {
     method: "POST",
@@ -95,7 +98,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "That score doesn't look right" }, { status: 400 });
 
   const name = String(body.name ?? "")
-    .replace(/[^\p{L}\p{N} ._-]/gu, "")
+    .replace(NAME_FILTER, "")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 16);
