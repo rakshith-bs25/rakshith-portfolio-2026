@@ -1,0 +1,70 @@
+# Real quality checks for the portfolio.
+#  - Pull requests: build the site and run the Playwright suite against it.
+#  - Every successful production deploy on Vercel: run the suite + Lighthouse against the
+#    live URL and publish the results to the site's "Tested like a product" section.
+name: Quality
+
+on:
+  pull_request:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "URL to test (defaults to the production site)"
+        required: false
+
+concurrency:
+  group: quality-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pull-request:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: playwright-report, path: playwright-report, retention-days: 14 }
+
+  production:
+    # Vercel reports each deployment to GitHub; only test successful production ones.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'deployment_status' &&
+       github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE_URL: ${{ inputs.url || vars.SITE_URL || github.event.deployment_status.environment_url }}
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Playwright against the live site
+        id: e2e
+        run: npm run test:e2e
+        continue-on-error: true # failures are published too, honestly
+      - name: Lighthouse + publish the report
+        env:
+          QUALITY_ENDPOINT: ${{ env.BASE_URL }}/api/quality
+          QUALITY_TOKEN: ${{ secrets.QUALITY_TOKEN }}
+        run: node scripts/quality-report.mjs --publish
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: playwright-report, path: playwright-report, retention-days: 30 }
+      - name: Fail the job if tests failed
+        if: steps.e2e.outcome == 'failure'
+        run: exit 1
