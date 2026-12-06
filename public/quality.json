@@ -1,0 +1,256 @@
+{
+  "generatedAt": "2026-12-06T20:23:46.817Z",
+  "source": "local",
+  "url": "http://localhost:3000",
+  "commit": "3d5330270a90891ce50bffd05cd50097790aa40e",
+  "tests": {
+    "total": 35,
+    "passed": 33,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 2,
+    "durationMs": 51488,
+    "list": [
+      {
+        "group": "Accessibility (axe-core, WCAG 2.1 AA)",
+        "title": "home page has no serious violations",
+        "status": "passed",
+        "ms": 14030
+      },
+      {
+        "group": "Accessibility (axe-core, WCAG 2.1 AA)",
+        "title": "chat has no serious violations",
+        "status": "passed",
+        "ms": 10911
+      },
+      {
+        "group": "Leaderboard API",
+        "title": "rejects an impossible score",
+        "status": "skipped",
+        "ms": 99
+      },
+      {
+        "group": "Leaderboard API",
+        "title": "rejects an unknown game",
+        "status": "skipped",
+        "ms": 93
+      },
+      {
+        "group": "Arcade",
+        "title": "lists all 8 games",
+        "status": "passed",
+        "ms": 4530
+      },
+      {
+        "group": "Arcade",
+        "title": "a game opens in its own window and closes again",
+        "status": "passed",
+        "ms": 6904
+      },
+      {
+        "group": "Rakshith AI",
+        "title": "answers a skill question with links to sources",
+        "status": "passed",
+        "ms": 10608
+      },
+      {
+        "group": "Rakshith AI",
+        "title": "checks a pasted job ad against his skills",
+        "status": "passed",
+        "ms": 10837
+      },
+      {
+        "group": "Rakshith AI",
+        "title": "says so when it does not know, instead of guessing",
+        "status": "passed",
+        "ms": 7516
+      },
+      {
+        "group": "Rakshith AI",
+        "title": "select any text, then Ask my AI opens the chat with it",
+        "status": "passed",
+        "ms": 5767
+      },
+      {
+        "group": "Rakshith AI",
+        "title": "chats are kept after a reload",
+        "status": "passed",
+        "ms": 8434
+      },
+      {
+        "group": "Footer and legal pages",
+        "title": "copy button puts the email on the clipboard",
+        "status": "passed",
+        "ms": 4387
+      },
+      {
+        "group": "Footer and legal pages",
+        "title": "Impressum and Datenschutz pages open",
+        "status": "passed",
+        "ms": 3926
+      },
+      {
+        "group": "Footer and legal pages",
+        "title": "copyright shows the current year",
+        "status": "passed",
+        "ms": 4075
+      },
+      {
+        "group": "Home page",
+        "title": "loads with no errors in the console",
+        "status": "passed",
+        "ms": 3465
+      },
+      {
+        "group": "Home page",
+        "title": "hero shows the role, photo and live Berlin time",
+        "status": "passed",
+        "ms": 4231
+      },
+      {
+        "group": "Home page",
+        "title": "every menu link scrolls to its section",
+        "status": "passed",
+        "ms": 9018
+      },
+      {
+        "group": "Home page",
+        "title": "no sideways scrolling on a 360px phone",
+        "status": "passed",
+        "ms": 4371
+      },
+      {
+        "group": "Personal company links",
+        "title": "/for/sap greets the SAP team and stays out of Google",
+        "status": "passed",
+        "ms": 4438
+      },
+      {
+        "group": "Personal company links",
+        "title": "the normal homepage shows no company greeting",
+        "status": "passed",
+        "ms": 3727
+      },
+      {
+        "group": "Projects",
+        "title": "all 6 projects are listed",
+        "status": "passed",
+        "ms": 3732
+      },
+      {
+        "group": "Projects",
+        "title": "filters narrow the list and All brings everything back",
+        "status": "passed",
+        "ms": 5016
+      },
+      {
+        "group": "Projects",
+        "title": "case study opens: tradeflow",
+        "status": "passed",
+        "ms": 5151
+      },
+      {
+        "group": "Projects",
+        "title": "case study opens: query-engine",
+        "status": "passed",
+        "ms": 4886
+      },
+      {
+        "group": "Projects",
+        "title": "case study opens: costiq",
+        "status": "passed",
+        "ms": 4701
+      },
+      {
+        "group": "Projects",
+        "title": "case study opens: newborn",
+        "status": "passed",
+        "ms": 4649
+      },
+      {
+        "group": "Projects",
+        "title": "case study opens: chess",
+        "status": "passed",
+        "ms": 4898
+      },
+      {
+        "group": "Projects",
+        "title": "case study opens: maritime",
+        "status": "passed",
+        "ms": 5228
+      },
+      {
+        "group": "Projects",
+        "title": "back from a case study returns to the same card",
+        "status": "passed",
+        "ms": 6605
+      },
+      {
+        "group": "Search (⌘K)",
+        "title": "keyboard shortcut finds a project and opens it",
+        "status": "passed",
+        "ms": 4642
+      },
+      {
+        "group": "Search (⌘K)",
+        "title": "a free question is sent to Rakshith AI",
+        "status": "passed",
+        "ms": 5397
+      },
+      {
+        "group": "Themes and language",
+        "title": "colour theme recolours the page and is remembered",
+        "status": "passed",
+        "ms": 6400
+      },
+      {
+        "group": "Themes and language",
+        "title": "theme picker works with the keyboard",
+        "status": "passed",
+        "ms": 5287
+      },
+      {
+        "group": "Themes and language",
+        "title": "dark mode is remembered",
+        "status": "passed",
+        "ms": 5491
+      },
+      {
+        "group": "Themes and language",
+        "title": "German switch translates the buttons",
+        "status": "passed",
+        "ms": 3969
+      }
+    ]
+  },
+  "lighthouse": {
+    "mobile": {
+      "scores": {
+        "performance": 93,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcp": "3.0 s",
+        "cls": "0.032",
+        "tbt": "140 ms",
+        "fcp": "1.4 s"
+      }
+    },
+    "desktop": {
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcp": "0.8 s",
+        "cls": "0.116",
+        "tbt": "0 ms",
+        "fcp": "0.3 s"
+      }
+    }
+  }
+}

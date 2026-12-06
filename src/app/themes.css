@@ -1,0 +1,92 @@
+
+/* =====================================================================
+   Colour themes
+   Each theme is a matched set: one deep colour for the big blocks, a pale
+   tint of it, a brand colour for links and focus, and one loud colour for
+   the main actions (60 / 30 / 10). Every section reads from these tokens,
+   so switching the theme recolours the whole page at once.
+   ===================================================================== */
+:root,:root[data-scheme=cobalt]{
+  --acc:light-dark(#2443ff,#7d92ff);--accs:light-dark(#eef1ff,#18204a);
+  --deep:#16259a;--deep2:#2340d8;--deep-card:#1c2ca8;
+  --tint:light-dark(#eff2ff,#0f1640);--glow:light-dark(#e6ebff,#121a4a);
+  --hot:#ffa31a;--hot-ink:#1d1300;--hot-hi:#ffd27a;--on-deep:#ffb547}
+:root[data-scheme=forest]{
+  --acc:light-dark(#0b7a53,#45d19b);--accs:light-dark(#e5f5ee,#0f2a20);
+  --deep:#0c4634;--deep2:#17785a;--deep-card:#135840;
+  --tint:light-dark(#edf8f2,#0b1f18);--glow:light-dark(#d8f1e6,#0f2a20);
+  --hot:#ff6f5e;--hot-ink:#2b0803;--hot-hi:#ffb3a8;--on-deep:#ff9d90}
+:root[data-scheme=plum]{
+  --acc:light-dark(#6a2bd6,#b495ff);--accs:light-dark(#f2ecff,#231640);
+  --deep:#36126e;--deep2:#5d27b4;--deep-card:#461a8c;
+  --tint:light-dark(#f5f0ff,#170f2c);--glow:light-dark(#ebe1ff,#211541);
+  --hot:#b9f04c;--hot-ink:#142000;--hot-hi:#e2ffa3;--on-deep:#c9f56f}
+:root[data-scheme=ink]{
+  --acc:light-dark(#d9480f,#ff8a4c);--accs:light-dark(#fff0e8,#2a1a12);
+  --deep:#16181f;--deep2:#2c303b;--deep-card:#21242d;
+  --tint:light-dark(#f4f4f6,#121318);--glow:light-dark(#ececf0,#1b1d24);
+  --hot:#ff7a1a;--hot-ink:#1f0d00;--hot-hi:#ffbf85;--on-deep:#ff9a4d}
+:root{--acc2:var(--acc)}
+
+/* main actions use the loud colour */
+.nav .btn.pri,.hero .cta .btn.pri{background:var(--hot);color:var(--hot-ink);border-color:var(--hot);box-shadow:0 8px 22px color-mix(in srgb,var(--hot) 40%,transparent);font-weight:600}
+.status::before{background:var(--hot);box-shadow:0 0 0 4px color-mix(in srgb,var(--hot) 25%,transparent)}
+.me-card .ring{background:conic-gradient(from var(--a,0deg),var(--acc),var(--acc) 70%,var(--hot) 85%,var(--acc))}
+.hero h1 .gr{background:none;color:var(--acc);-webkit-text-fill-color:currentColor}
+.logo i,.ab-i{background:var(--acc)}
+.herob{background:radial-gradient(55% 70% at 85% 30%,var(--glow),transparent 70%)}
+
+/* deep blocks share one set of tokens */
+#about,#arcade,.ctaband,#contact{color-scheme:dark;--bg:var(--deep);--soft:rgba(255,255,255,.06);--card:rgba(255,255,255,.07);--ink:#fff;--mute:rgba(236,238,248,.78);--line:rgba(255,255,255,.17);--acc:var(--on-deep);--accs:rgba(255,255,255,.12);color:var(--ink);background:var(--deep)!important}
+#about{background:radial-gradient(70% 90% at 100% 0%,var(--deep2),transparent 62%),var(--deep)!important}
+#about .ab-lead{color:#fff}
+#about .ab-c{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+#about .ab-i{background:var(--hot);color:var(--hot-ink)}
+#about .kv{background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.16)}
+#about .journey li::before{background:var(--deep);border-color:rgba(255,255,255,.6);border-style:solid}
+#about .journey li.next::before{background:var(--hot);border-color:var(--hot)}
+#about .journey li.next .j-when{color:var(--hot)}
+#arcade{--card:var(--deep-card);--soft:var(--deep-card);--line:rgba(255,255,255,.14);background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/32px 32px,var(--deep)!important}
+
+/* light sections: white, Projects gets the pale tint */
+#experience,#skillsec{background:var(--bg)!important}
+#projects{background:var(--tint)!important;--card:light-dark(#fff,color-mix(in srgb,var(--deep) 45%,#0a0d14));--line:light-dark(color-mix(in srgb,var(--acc) 16%,#fff),color-mix(in srgb,var(--deep2) 45%,#0a0d14))}
+#quality{border-top:1px solid var(--line)}
+
+/* loud card inside the deep closing band */
+.ctaband{padding-top:clamp(48px,7vw,100px)}
+.ctain{background:radial-gradient(80% 120% at 100% 0%,var(--hot-hi),transparent 60%),var(--hot);color:var(--hot-ink)}
+.ctain p{opacity:.85}
+.ctain .btn{background:var(--deep);color:#fff;border-color:var(--deep);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+#contact{border-top:1px solid rgba(255,255,255,.12)}
+#contact a{color:#fff}
+
+/* readable text on brand buttons in both modes */
+.btn.pri{color:light-dark(#fff,#0a0d14)}
+.nav .btn.pri,.hero .cta .btn.pri{color:var(--hot-ink)}
+
+/* ---------- theme picker ---------- */
+.tp{position:relative}
+.tp-btn{padding:0;width:44px;justify-content:center}
+.tp-dot{width:20px;height:20px;border-radius:50%;background:conic-gradient(var(--hot) 0 25%,var(--deep) 0 75%,var(--hot) 0);box-shadow:inset 0 0 0 2px var(--card),0 0 0 1px var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tp-btn:hover .tp-dot,.tp-btn[aria-expanded=true] .tp-dot{transform:rotate(90deg) scale(1.08)}
+.tp-pop{position:absolute;right:0;top:calc(100% + 10px);padding:12px 10px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 44px rgba(8,10,30,.2),0 2px 6px rgba(8,10,30,.08);z-index:40;transform-origin:top right;animation:tpIn .16s cubic-bezier(.2,.8,.2,1)}
+.tp-pop[hidden]{display:none}
+.tp-pop.out{animation:tpOut .18s ease forwards;pointer-events:none}
+@keyframes tpIn{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+@keyframes tpOut{to{opacity:0;transform:translateY(-4px) scale(.98)}}
+.tp-h{display:block;margin:0 6px 8px;font-size:13px;font-weight:600;color:var(--mute)}
+.tp-list{display:grid;grid-template-columns:repeat(4,58px);gap:2px}
+.tp-o{display:grid;justify-items:center;gap:6px;padding:8px 0 6px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;font-size:12px;font-weight:500;cursor:pointer;transition:background .15s}
+.tp-o:hover{background:var(--soft)}
+.tp-o:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.tp-sw{width:32px;height:32px;border-radius:50%;background:conic-gradient(var(--h) 0 25%,var(--d) 0 75%,var(--h) 0);box-shadow:0 0 0 1px rgba(0,0,0,.1);transition:box-shadow .2s,transform .2s}
+.tp-o:hover .tp-sw{transform:scale(1.06)}
+.tp-o[aria-checked=true] .tp-sw{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+.tp-o[aria-checked=true]{font-weight:600}
+
+/* page-wide reveal when the theme changes (View Transitions API) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:tpReveal .7s cubic-bezier(.65,0,.35,1)}
+@keyframes tpReveal{from{clip-path:circle(0 at var(--tp-x,100%) var(--tp-y,0))}to{clip-path:circle(var(--tp-r,150vmax) at var(--tp-x,100%) var(--tp-y,0))}}
+@media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}.tp-pop{animation:none}}

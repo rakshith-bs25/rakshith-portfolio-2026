@@ -279,3 +279,4 @@ footer ul{list-style:none;padding:0;margin:0;display:flex;gap:18px;flex-wrap:wra
 .cs-pn small{display:block;color:var(--mute);font-size:13px}
 .cs-pn span{font-weight:600}
 .pc.flash{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+
